@@ -17,12 +17,14 @@ bind_interrupts!(struct Irqs {
 
 use bme280::i2c::AsyncBME280;
 
+// NOTE: The sensor enable and I2C configuration below are for a specific dev board. The enable
+// will likely not exist on other boards and the i2c configuration will also likely differ. Change
+// or comment out as needed.
+
 #[embassy_executor::main]
 async fn main(_spawner: Spawner) {
     let p = embassy_nrf::init(Default::default());
 
-    // This only exists on select dev boards. Further, the pin may differ from board to board.
-    // Change or comment out as needed.
     info!("Enabling sensor");
     let _sensor_enable = Output::new(p.P1_03, Level::High, OutputDrive::Standard);
     Timer::after_millis(100).await;
