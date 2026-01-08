@@ -1,0 +1,25 @@
+[package]
+name = "nrf52840-examples"
+version = "0.1.0"
+edition = "2024"
+description = "bme280-rs examples for the nrf52840"
+keywords = ["nrf52840", "bme280"]
+resolver = "2"
+
+[dependencies]
+bme280 = { path = "../../", default-features = false, features = ["async"] }
+
+cortex-m = { version = "0.7.6", features = ["inline-asm", "critical-section-single-core"] }
+cortex-m-rt = "0.7"
+
+defmt = "1.0.1"
+defmt-rtt = "1.0.0"
+
+embassy-executor = { version = "0.9.1", features = ["arch-cortex-m", "executor-thread", "executor-interrupt"] }
+embassy-futures = { version = "0.1", default-features = false }
+embassy-nrf = { version = "0.9", features = ["defmt", "nrf52840", "time-driver-rtc1", "gpiote", "time"] }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime"] }
+
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+
+static_cell = "2"
